@@ -8,9 +8,10 @@ The goal is to help Olist's Customer Experience team prioritize proactive custom
 
 The project uses historical Olist order, review, and order-item data stored in PostgreSQL. Each observation represents one order (`order_id`).
 
-A Logistic Regression classification model will estimate the likelihood of a low customer review score using information available before delivery. Model performance will be evaluated using recall and precision among the highest-risk 5% of orders.
+A Logistic Regression classification model estimates the likelihood of a low customer review score using information available before delivery. Model performance is evaluated using recall and precision among the highest-risk 5% of orders.
 
-The project is designed to support human decision-making. Model predictions will help prioritize orders for review, while any customer outreach message drafted with AI will require human verification and approval.
+The project supports human decision-making. Model predictions help prioritize orders for review, while any customer outreach message drafted with AI requires human verification and approval.
+
 ## Installation
 
 1. Clone the project repository.
@@ -44,6 +45,7 @@ The project uses the Olist PostgreSQL database provided for BAN 5003.
 5. Save the CSV file in `data/processed/`.
 
 Database credentials must be configured locally and must not be committed to GitHub.
+
 ## Run Analysis
 
 Run the Python scripts from the project root directory in the following order:
@@ -77,7 +79,8 @@ Run the Python scripts from the project root directory in the following order:
    ```bash
    python src/05_evaluate_model.py
    ```
-   ## Where Results Live
+
+## Where Results Live
 
 The project saves its results in the `outputs/` folder.
 
@@ -87,11 +90,12 @@ The project saves its results in the `outputs/` folder.
 
 - `outputs/tables/` contains the model evaluation results:
   - `final_model_results.csv`
-  - `high_risk_orders.csv`
+  - `high_risk_orders.csv` (generated locally and not committed to GitHub)
 
 - `ai/prompts/` contains the documented AI outreach prompt and response.
 
 The processed modeling dataset is stored locally in `data/processed/` and is not included in the Git repository.
+
 ## Database Requirements
 
 The SQL extraction script requires access to the BAN5003 PostgreSQL database containing the Olist tables.
@@ -105,5 +109,3 @@ The following tables are required:
 - `olist.order_payments`
 
 The database is provided for the BAN 5003 course. Users must have their own authorized database connection to execute the SQL script and recreate the modeling dataset.
-# predictive-pulse-olist
-BAN 5003 Final Project - Predicting Low Customer Review Scores for Olist Orders
