@@ -105,3 +105,5 @@ The following tables are required:
 - `olist.order_payments`
 
 The database is provided for the BAN 5003 course. Users must have their own authorized database connection to execute the SQL script and recreate the modeling dataset.
+# predictive-pulse-olist
+BAN 5003 Final Project - Predicting Low Customer Review Scores for Olist Orders
