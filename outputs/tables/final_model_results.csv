@@ -1,0 +1,15 @@
+metric,value
+training_data,First 80% of chronological orders
+testing_data,Final 20% of chronological orders
+test_orders,19149
+accuracy,0.8645
+precision,0.2432
+recall,0.1894
+roc_auc,0.5739
+outreach_capacity,5%
+orders_selected,958
+low_review_orders_identified,274
+top_5_precision,0.2860
+top_5_recall,0.1479
+class_weight,"{0: 1, 1: 2}"
+threshold,0.30
