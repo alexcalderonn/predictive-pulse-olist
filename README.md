@@ -14,15 +14,17 @@ The project supports human decision-making. Model predictions help prioritize or
 
 ## Executive Summary
 
-Predictive Pulse identifies Olist orders most likely to receive low customer review scores (1–2 stars) before delivery, so the Customer Experience team can prioritize proactive outreach where it matters most.
+Decision. Olist's Customer Experience team cannot contact every customer before delivery, so it must decide where limited outreach capacity will do the most good. This project supports that decision: which orders should receive proactive, human-reviewed outreach because they are most likely to result in a low review score (1–2 stars)? We recommend contacting the highest-risk 5% of orders identified by the model.
 
-Approach. Using historical order, review, item, product, and payment data from the BAN5003 PostgreSQL database, we built one modeling record per order (SQL in sql/01_build_modeling_dataset.sql) and trained a Logistic Regression classifier on the first 80% of orders chronologically, tuning on validation data and evaluating on the final 20% (19,149 test orders). Only information available before delivery was used, so predictions can be made while intervention is still possible.
+Method. We built one record per order for 95,745 historical Olist orders from the BAN5003 PostgreSQL database (SQL in sql/01_build_modeling_dataset.sql), using 17 predictors available before delivery: item, product, and seller counts; price and freight; product weight and dimensions; payment behavior; and estimated delivery time. A logistic regression model was trained on the first 60% of orders chronologically, tuned on the next 20% (class weight {0: 1, 1: 2}; threshold 0.30), and evaluated on the final 20% (19,149 orders).
 
-Results. Low-review orders make up about 9.7% of the test set. When outreach capacity is limited to the highest-risk 5% of orders (958 orders), the model identified 274 low-review orders — a precision of 28.6%, roughly three times the base rate. In practical terms, about 1 in 3.5 outreach contacts would reach a customer who would otherwise leave a low score, versus about 1 in 10 under random selection. Overall discrimination is modest (ROC AUC 0.574), so the model is best used to rank and prioritize orders for human review, not to make automated decisions.
+Result. Low-review orders were 9.7% of the test set. Flagging the highest-risk 5% (958 orders) identified 274 of them — a precision of 28.6%, roughly three times the base rate, and a recall of 14.8%. Overall discrimination was modest (ROC AUC 0.574; accuracy 86.5%), so the model's value is in ranking orders for review, not in predicting any single order with certainty.
 
-Business use. The CX team reviews the flagged orders and approves any outreach before it is sent; AI-drafted messages require human verification (see ai/prompts/). Prioritizing the riskiest 5% focuses limited outreach capacity where dissatisfaction is most likely, creating a chance to resolve issues before a low review is posted.
+Recommendation. Use the model's ranked list to prioritize outreach to the top 5% of orders. At that capacity, about 1 in 3.5 contacts reaches a customer who would otherwise leave a low score, versus about 1 in 10 under random selection. Every outreach message should be reviewed and approved by a person before sending; our AI-drafted example and its human review are documented in ai/prompts/.
 
-Limitations & next steps. The model relies on pre-delivery signals only and cannot capture delivery-experience factors that occur later. Future work could add richer features (such as seller history) and test additional model types to improve ranking quality.
+Limits. The model uses only pre-delivery information and cannot capture delivery-experience factors that occur later, which likely limits its accuracy. Performance may drift if the low-review rate shifts (it was 13.3% in training versus 9.7% in testing). Finally, reproducing the analysis requires regenerating the modeling dataset from the BAN5003 database, as the processed CSV is not stored in the repository.
+
+A one-page PDF version of this summary is available in executive_summary.pdf.
 
 ## Installation
 
