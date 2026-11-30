@@ -12,6 +12,18 @@ A Logistic Regression classification model estimates the likelihood of a low cus
 
 The project supports human decision-making. Model predictions help prioritize orders for review, while any customer outreach message drafted with AI requires human verification and approval.
 
+## Executive Summary
+
+Predictive Pulse identifies Olist orders most likely to receive low customer review scores (1–2 stars) before delivery, so the Customer Experience team can prioritize proactive outreach where it matters most.
+
+Approach. Using historical order, review, item, product, and payment data from the BAN5003 PostgreSQL database, we built one modeling record per order (SQL in sql/01_build_modeling_dataset.sql) and trained a Logistic Regression classifier on the first 80% of orders chronologically, tuning on validation data and evaluating on the final 20% (19,149 test orders). Only information available before delivery was used, so predictions can be made while intervention is still possible.
+
+Results. Low-review orders make up about 9.7% of the test set. When outreach capacity is limited to the highest-risk 5% of orders (958 orders), the model identified 274 low-review orders — a precision of 28.6%, roughly three times the base rate. In practical terms, about 1 in 3.5 outreach contacts would reach a customer who would otherwise leave a low score, versus about 1 in 10 under random selection. Overall discrimination is modest (ROC AUC 0.574), so the model is best used to rank and prioritize orders for human review, not to make automated decisions.
+
+Business use. The CX team reviews the flagged orders and approves any outreach before it is sent; AI-drafted messages require human verification (see ai/prompts/). Prioritizing the riskiest 5% focuses limited outreach capacity where dissatisfaction is most likely, creating a chance to resolve issues before a low review is posted.
+
+Limitations & next steps. The model relies on pre-delivery signals only and cannot capture delivery-experience factors that occur later. Future work could add richer features (such as seller history) and test additional model types to improve ranking quality.
+
 ## Installation
 
 1. Clone the project repository.
